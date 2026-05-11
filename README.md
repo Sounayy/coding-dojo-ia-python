@@ -130,3 +130,62 @@ app/
 ├── schemas.py    # Modèles Pydantic
 └── store.py      # Stockage en mémoire + données de seed
 ```
+
+---
+
+## Exercices suivants (spoilers — à ne pas lire avant d'avoir terminé le CRUD)
+
+<details>
+<summary>SPOILERS</summary>
+<summary>Exercice — Recherche &amp; filtrage</summary>
+
+```bash
+# Filtrer par statut completed
+curl "http://localhost:8080/todos?completed=true"
+curl "http://localhost:8080/todos?completed=false"
+
+# Recherche par mot-clé dans le titre
+curl "http://localhost:8080/todos?search=courses"
+
+# Combinaison des deux
+curl "http://localhost:8080/todos?completed=false&search=urgent"
+```
+
+<summary>Exercice — Labels/Tags</summary>
+
+```bash
+# Créer un label
+curl -X POST http://localhost:8080/labels \
+  -H "Content-Type: application/json" \
+  -d '{"name": "urgent", "color": "#FF0000"}'
+
+# Lister tous les labels
+curl http://localhost:8080/labels
+
+# Associer un label à un todo (ex: todo id=1, label id=1)
+curl -X POST http://localhost:8080/todos/1/labels/1
+
+# Voir un todo avec ses labels
+curl http://localhost:8080/todos/1
+
+# Retirer un label d'un todo
+curl -X DELETE http://localhost:8080/todos/1/labels/1
+
+# (bonus) Filtrer les todos par label
+curl "http://localhost:8080/todos?label_id=1"
+```
+
+Réponse attendue pour `GET /todos/1` :
+
+```json
+{
+  "id": 1,
+  "title": "Faire les courses",
+  "completed": false,
+  "labels": [
+    { "id": 1, "name": "urgent", "color": "#FF0000" }
+  ]
+}
+```
+
+</details>
